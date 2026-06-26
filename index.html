@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIMAL FORCE - Human Potential Unlocked</title>
+    <meta name="description" content="Experience the biomechanics of peak human performance. PRIMAL FORCE - Where mind meets muscle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #040404;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== LOADING SCREEN ==================== */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #040404;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-text {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: #00d9ff;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .loading-bar-container {
+            width: 300px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00d9ff, #ff0055);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+        }
+
+        .loading-percent {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        /* ==================== CANVAS CONTAINER ==================== */
+        #fitness-scroll-container {
+            height: 500vh;
+            position: relative;
+            background: #040404;
+        }
+
+        #canvas-sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #biomech-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ==================== TEXT OVERLAYS ==================== */
+        .text-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .text-overlay h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00d9ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-overlay p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+        }
+
+        .text-overlay.stage-title {
+            top: 20%;
+            transform: translate(-50%, 0);
+        }
+
+        .text-overlay.stage-title h2 {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #ff0055;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255, 0, 85, 0.8);
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        #cta-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #040404 0%, #0a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        #cta-section h2 {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00d9ff 50%, #ff0055 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        #cta-section p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 1.25rem 3rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff0055 0%, #00d9ff 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 0, 85, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 60px rgba(255, 0, 85, 0.6);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            #fitness-scroll-container {
+                height: 400vh;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-text">Initializing Systems</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loading-bar"></div>
+        </div>
+        <div class="loading-percent" id="loading-percent">0%</div>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <div id="fitness-scroll-container">
+        <div id="canvas-sticky-wrapper">
+            <canvas id="biomech-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Text Overlays (dynamically managed by JS) -->
+    <div id="text-overlays"></div>
+
+    <!-- CTA Section -->
+    <div id="cta-section">
+        <h2>Train the Body. Command the Mind.</h2>
+        <p>Begin your transformation into peak human performance. Access exclusive training protocols designed by elite biomechanics engineers.</p>
+        <button class="cta-button">
+            <span>Start Training</span>
+        </button>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        const CONFIG = {
+            // Frame paths - using the generated images
+            frames: [
+                'C:/Users/atulb/.gemini/antigravity/brain/7a691e4b-b523-4194-ac82-2635824431c9/athlete_rest_state_1768542214800.png',
+                'C:/Users/atulb/.gemini/antigravity/brain/7a691e4b-b523-4194-ac82-2635824431c9/athlete_activation_1768542232385.png',
+                'C:/Users/atulb/.gemini/antigravity/brain/7a691e4b-b523-4194-ac82-2635824431c9/athlete_strength_buildup_1768542250073.png',
+                'C:/Users/atulb/.gemini/antigravity/brain/7a691e4b-b523-4194-ac82-2635824431c9/athlete_peak_performance_1768542268530.png',
+                'C:/Users/atulb/.gemini/antigravity/brain/7a691e4b-b523-4194-ac82-2635824431c9/athlete_energy_release_1768542284787.png'
+            ],
+            // Narrative stages mapped to scroll progress
+            stages: [
+                { progress: 0, title: 'PRIMAL FORCE', subtitle: 'Human Potential. Unlocked.' },
+                { progress: 0.25, title: 'Muscle Fibers Engaged', subtitle: '' },
+                { progress: 0.5, title: 'Strength Systems Online', subtitle: '' },
+                { progress: 0.75, title: 'Maximum Output', subtitle: '' }
+            ]
+        };
+
+        // ==================== STATE ====================
+        let loadedImages = [];
+        let canvas, ctx;
+        let isLoading = true;
+        let currentFrame = 0;
+        let scrollContainer;
+
+        // ==================== PRELOAD FRAMES ====================
+        function preloadFrames() {
+            return new Promise((resolve, reject) => {
+                let loadedCount = 0;
+                const totalFrames = CONFIG.frames.length;
+
+                CONFIG.frames.forEach((framePath, index) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        loadedImages[index] = img;
+                        loadedCount++;
+                        
+                        // Update loading bar
+                        const progress = (loadedCount / totalFrames) * 100;
+                        document.getElementById('loading-bar').style.width = progress + '%';
+                        document.getElementById('loading-percent').textContent = Math.round(progress) + '%';
+
+                        if (loadedCount === totalFrames) {
+                            resolve();
+                        }
+                    };
+                    img.onerror = () => {
+                        console.error('Failed to load frame:', framePath);
+                        reject(new Error(`Failed to load frame: ${framePath}`));
+                    };
+                    img.src = framePath;
+                });
+            });
+        }
+
+        // ==================== CANVAS SETUP ====================
+        function setupCanvas() {
+            canvas = document.getElementById('biomech-canvas');
+            ctx = canvas.getContext('2d');
+
+            // Set canvas to match first image dimensions
+            if (loadedImages.length > 0) {
+                const firstImg = loadedImages[0];
+                canvas.width = firstImg.width;
+                canvas.height = firstImg.height;
+            }
+
+            // Draw initial frame
+            renderFrame(0);
+        }
+
+        // ==================== RENDER FRAME ====================
+        function renderFrame(frameIndex) {
+            if (!ctx || !loadedImages.length) return;
+
+            // Clamp frame index
+            frameIndex = Math.max(0, Math.min(frameIndex, loadedImages.length - 1));
+            currentFrame = frameIndex;
+
+            // Clear canvas with background color to match page
+            ctx.fillStyle = '#040404';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw frame centered
+            const img = loadedImages[frameIndex];
+            if (img) {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // ==================== SCROLL HANDLER ====================
+        function handleScroll() {
+            if (isLoading || !scrollContainer) return;
+
+            const containerRect = scrollContainer.getBoundingClientRect();
+            const containerHeight = scrollContainer.offsetHeight;
+            const viewportHeight = window.innerHeight;
+
+            // Calculate scroll progress (0 to 1)
+            // Progress is 0 when container top is at viewport top
+            // Progress is 1 when container bottom reaches viewport bottom
+            const scrollStart = -containerRect.top;
+            const scrollRange = containerHeight - viewportHeight;
+            const scrollProgress = Math.max(0, Math.min(1, scrollStart / scrollRange));
+
+            // Map scroll progress to frame index
+            const targetFrame = Math.floor(scrollProgress * (loadedImages.length - 1));
+            
+            // Only render if frame changed (optimization)
+            if (targetFrame !== currentFrame) {
+                requestAnimationFrame(() => renderFrame(targetFrame));
+            }
+
+            // Update text overlays based on scroll progress
+            updateTextOverlays(scrollProgress);
+        }
+
+        // ==================== TEXT OVERLAY SYSTEM ====================
+        function updateTextOverlays(progress) {
+            const overlayContainer = document.getElementById('text-overlays');
+            
+            // Find active stage
+            let activeStage = CONFIG.stages[0];
+            for (let i = CONFIG.stages.length - 1; i >= 0; i--) {
+                if (progress >= CONFIG.stages[i].progress) {
+                    activeStage = CONFIG.stages[i];
+                    break;
+                }
+            }
+
+            // Calculate opacity based on progress within stage
+            const stageIndex = CONFIG.stages.indexOf(activeStage);
+            const nextStage = CONFIG.stages[stageIndex + 1];
+            let opacity = 1;
+
+            if (nextStage) {
+                const stageProgress = (progress - activeStage.progress) / (nextStage.progress - activeStage.progress);
+                // Fade out in last 20% of stage, fade in during first 20%
+                if (stageProgress > 0.8) {
+                    opacity = 1 - ((stageProgress - 0.8) / 0.2);
+                } else if (stageProgress < 0.2) {
+                    opacity = stageProgress / 0.2;
+                }
+            }
+
+            // Create or update overlay
+            overlayContainer.innerHTML = `
+                <div class="text-overlay stage-title" style="opacity: ${opacity}">
+                    <h2>${activeStage.title}</h2>
+                    ${activeStage.subtitle ? `<p>${activeStage.subtitle}</p>` : ''}
+                </div>
+            `;
+
+            // Hide overlays when scroll is nearly complete
+            if (progress > 0.95) {
+                overlayContainer.style.opacity = 1 - ((progress - 0.95) / 0.05);
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        async function init() {
+            try {
+                // Preload all frames
+                await preloadFrames();
+
+                // Setup canvas
+                setupCanvas();
+
+                // Hide loading screen
+                setTimeout(() => {
+                    document.getElementById('loading-screen').classList.add('hidden');
+                    isLoading = false;
+                }, 500);
+
+                // Get scroll container reference
+                scrollContainer = document.getElementById('fitness-scroll-container');
+
+                // Add scroll listener with throttling
+                let ticking = false;
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(() => {
+                            handleScroll();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+
+                // Initial render
+                handleScroll();
+
+            } catch (error) {
+                console.error('Initialization failed:', error);
+                document.getElementById('loading-screen').innerHTML = `
+                    <div class="loading-text" style="color: #ff0055;">System Error</div>
+                    <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">Failed to initialize biomechanics engine</p>
+                `;
+            }
+        }
+
+        // ==================== START ====================
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (!isLoading) {
+                handleScroll();
+            }
+        });
+    </script>
+</body>
+</html>
