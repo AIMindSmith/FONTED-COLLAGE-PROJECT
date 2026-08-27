@@ -1,0 +1,42 @@
+/* 1. Reset the Box Model (No Mistake Rule) */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Style the Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Light grey background */
+    text-align: center;        /* Center everything */
+    padding-top: 50px;         /* Push content down a bit */
+}
+
+/* 3. Style the Button Class (.btn) */
+.btn {
+    /* Step A: Make it look like a box, not text */
+    background-color: #007BFF; /* Nice Blue */
+    color: white;              /* White Text */
+    
+    /* Step B: Remove the ugly underline */
+    text-decoration: none;
+    
+    /* Step C: The Box Model Magic (Padding) */
+    padding: 15px 30px; 
+    /* 15px Top/Bottom, 30px Left/Right - Makes it "fat" */
+
+    /* Step D: Borders */
+    border-radius: 5px;        /* Slightly rounded corners */
+    border: none;              /* No black outline */
+    
+    /* Step E: Make it behave like a block */
+    display: inline-block;     /* Allows padding to work correctly on links */
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 4. Add a Hover Effect (Bonus!) */
+/* This style only applies when the mouse is OVER the button */
+.btn:hover {
+    background-color: #0056b3; /* Darker Blue */
+    cursor: pointer;           /* Shows the hand icon */
+}

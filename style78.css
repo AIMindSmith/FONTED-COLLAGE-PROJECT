@@ -1,0 +1,21 @@
+/* This targets the entire page body */
+body {
+    background-color: #f0f0f0; /* Light gray background */
+    font-family: Arial, sans-serif;
+    padding: 52px; /* Clean modern font */
+}
+
+/* This targets all h1 tags */
+h1 {
+    color: navy;
+    text-align: center;
+    padding: 7px;
+}
+
+/* This targets all p tags */
+p {
+    color: darkgray;
+    font-size: 18px;
+    text-align: center;
+    padding: 4px;
+}
