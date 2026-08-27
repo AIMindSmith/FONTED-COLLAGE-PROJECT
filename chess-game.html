@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game - Play Online</title>
+    <meta name="description" content="Play a beautiful, interactive chess game with full rules implementation and drag-and-drop interface">
+    <link rel="stylesheet" href="chess-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♔ Chess Game ♔</h1>
+            <p class="subtitle">Master the Game of Kings</p>
+        </header>
+
+        <div class="game-wrapper">
+            <div class="sidebar left-sidebar">
+                <div class="info-panel">
+                    <h2>Game Status</h2>
+                    <div class="status-item">
+                        <span class="label">Current Turn:</span>
+                        <span id="current-turn" class="value white-turn">White</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Game State:</span>
+                        <span id="game-status" class="value">In Progress</span>
+                    </div>
+                    <div id="check-warning" class="check-warning hidden">
+                        <span>⚠️ Check!</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="new-game-btn" class="btn-primary">
+                        <span>🔄</span> New Game
+                    </button>
+                </div>
+            </div>
+
+            <div class="chess-board-container">
+                <div id="chess-board" class="chess-board"></div>
+            </div>
+
+            <div class="sidebar right-sidebar">
+                <div class="info-panel">
+                    <h2>Move History</h2>
+                    <div id="move-history" class="move-history">
+                        <p class="empty-state">No moves yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="promotion-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Choose Promotion Piece</h3>
+                <div class="promotion-pieces" id="promotion-pieces"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chess-game.js"></script>
+</body>
+</html>
